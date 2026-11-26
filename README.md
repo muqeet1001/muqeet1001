@@ -4,7 +4,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/profile/hero-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/profile/hero-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
-  <img width="100%" src="assets/profile/hero-light.svg" alt="Hi, I’m Muqeet. Building web apps and developer tools.">
+  <img width="100%" src="assets/profile/hero-light.svg" alt="Portrait of Muqeet. Building web apps and developer tools.">
 </picture></a>
 
 <p align="center">

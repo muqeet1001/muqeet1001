@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - profile.json
+      - assets/profile-portrait.jpg
       - scripts/*.mjs
       - .github/workflows/refresh-activity.yml
 

@@ -5,6 +5,7 @@ import { badge, bio, escape, heatmap, hero, number, overview, projectCard, quant
 const file = new URL('../profile.json', import.meta.url);
 const output = new URL('../assets/profile/', import.meta.url);
 const config = JSON.parse(await readFile(file, 'utf8'));
+const portrait = 'data:image/jpeg;base64,' + await readFile(new URL('../assets/profile-portrait.jpg', import.meta.url), 'base64');
 if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(config.username)) {
   throw new Error('Set a valid GitHub username in profile.json.');
 }
@@ -37,7 +38,7 @@ function badges(links) {
   return links.map(({ label, url }, index) => {
     const name = `link-${index + 1}`;
     for (const variant of variants.filter(({ mobile }) => !mobile)) {
-      files.set(`${name}-${variant.theme}.svg`, badge(label, variant));
+      files.set(`${name}-${variant.theme}.svg`, badge(label, index, variant));
     }
     return linked(url, `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/${name}-dark.svg"><img height="36" src="assets/profile/${name}-light.svg" alt="${escape(label)}"></picture>`);
   }).join('\n');
@@ -110,7 +111,7 @@ const now = config.currentFocus || (recent ? `Recently updated on GitHub: ${rece
 const videos = await videosBlock();
 const sections = [
   '<!-- Generated nightly. Edit profile.json to change your bio, links, projects or YouTube channel. -->',
-  linked(primaryUrl, picture('hero', `Hi, I’m ${config.name}. ${config.headline}`, (variant) => hero(config, variant))),
+  linked(primaryUrl, picture('hero', `Portrait of ${config.name}. ${config.headline}`, (variant) => hero(config, portrait, variant))),
   config.links.length ? `<p align="center">\n${badges(config.links)}\n</p>` : '',
   picture('github', metrics.map(({ label, value, detail }) => `${label}: ${value}${detail ? ` (${detail})` : ''}`).join('. '),
     (variant) => overview(metrics, variant)),

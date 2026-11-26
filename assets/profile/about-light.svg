@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="195" viewBox="0 0 780 195" role="img" aria-label="About me. I’m a full-stack developer and CS engineer. I like turning ideas into working products, from front ends to the systems behind them. Now. Building 3D garment creation tools and learning more about system design and AI architecture.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="195" viewBox="0 0 780 195" role="img" aria-label="About me. I’m a full-stack developer and CS engineer. I like turning ideas into working products, from front ends to the systems behind them. Now. Building 3D garment creation tools and learning more about system design and AI architecture.">
 <title>About me. I’m a full-stack developer and CS engineer. I like turning ideas into working products, from front ends to the systems behind them. Now. Building 3D garment creation tools and learning more about system design and AI architecture.</title>
-<rect x="0.5" y="0.5" width="779" height="194" rx="17" fill="#f5f3ff" stroke="#dcd5f2"/>
+<defs><pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".85" fill="#dfd3c5"/></pattern></defs>
+<rect x="1" y="1" width="778" height="193" rx="17" fill="#fbf6ee" stroke="#27231f" stroke-width="2"/>
+<rect x="2" y="2" width="776" height="191" rx="16" fill="url(#paper)" stroke="none" stroke-width="1"/>
 <g font-family="system-ui, Segoe UI, sans-serif">
-    <text x="19" y="32" font-size="21" font-weight="700" fill="#221747" text-anchor="start">About me</text>
-    <text x="19" y="56" font-size="15" font-weight="400" fill="#5c5278" text-anchor="start">I’m a full-stack developer and CS engineer. I like turning ideas into working</text><text x="19" y="77" font-size="15" font-weight="400" fill="#5c5278" text-anchor="start">products, from front ends to the systems behind them.</text>
-    <path d="M19 95h742" stroke="#dcd5f2"/>
-    <text x="19" y="120" font-size="20" font-weight="700" fill="#6542ca" text-anchor="start">Now</text>
-    <text x="19" y="145" font-size="15" font-weight="400" fill="#5c5278" text-anchor="start">Building 3D garment creation tools and learning more about system design and AI</text><text x="19" y="166" font-size="15" font-weight="400" fill="#5c5278" text-anchor="start">architecture.</text>
+    <rect x="11" y="12" width="758" height="83" rx="10" fill="#fffaf3" stroke="#dfd3c5" stroke-width="1"/>
+    <rect x="13" y="104" width="755" height="80" rx="10" fill="#22201c" stroke="none" stroke-width="1"/><rect x="11" y="102" width="755" height="80" rx="10" fill="#cdeff0" stroke="#27231f" stroke-width="1.7"/>
+    <text x="19" y="32" font-size="21" font-weight="700" fill="#22201c" text-anchor="start">About me</text>
+    <text x="19" y="56" font-size="15" font-weight="400" fill="#5d554d" text-anchor="start">I’m a full-stack developer and CS engineer. I like turning ideas into working</text><text x="19" y="77" font-size="15" font-weight="400" fill="#5d554d" text-anchor="start">products, from front ends to the systems behind them.</text>
+    <text x="19" y="123" font-size="20" font-weight="800" fill="#22201c" text-anchor="start">Now</text>
+    <text x="19" y="145" font-size="15" font-weight="400" fill="#5d554d" text-anchor="start">Building 3D garment creation tools and learning more about system design and AI</text><text x="19" y="166" font-size="15" font-weight="400" fill="#5d554d" text-anchor="start">architecture.</text>
   </g>
 </svg>

@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="200" viewBox="0 0 780 200" role="img" aria-label="Last 30 days: 6 contributions">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="200" viewBox="0 0 780 200" role="img" aria-label="Last 30 days: 6 contributions">
 <title>Last 30 days: 6 contributions</title>
-<rect x="0.5" y="0.5" width="779" height="199" rx="17" fill="#17132a" stroke="#3a2f55"/>
+<defs><pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".85" fill="#333651"/></pattern></defs>
+<rect x="1" y="1" width="778" height="198" rx="17" fill="#15172b" stroke="#0a0b18" stroke-width="2"/>
+<rect x="2" y="2" width="776" height="196" rx="16" fill="url(#paper)" stroke="none" stroke-width="1"/>
 <g font-family="system-ui, Segoe UI, sans-serif">
-    <text x="18" y="29" font-size="22" font-weight="700" fill="#faf6ff" text-anchor="start">Last 30 days</text>
-    <text x="18" y="49" font-size="13" font-weight="400" fill="#c2b6d8" text-anchor="start">6 contributions</text>
-    <path d="M29 161h722" stroke="#3a2f55"/>
-    <polygon points="29,161 29,161 53.9,161 78.79,161 103.69,161 128.59,161 153.48,161 178.38,161 203.28,161 228.17,161 253.07,161 277.97,161 302.86,161 327.76,161 352.66,161 377.55,161 402.45,161 427.34,161 452.24,161 477.14,161 502.03,161 526.93,161 551.83,161 576.72,161 601.62,161 626.52,161 651.41,161 676.31,161 701.21,161 726.1,66 751,66 751,161" fill="#342550"/>
-    <polyline points="29,161 53.9,161 78.79,161 103.69,161 128.59,161 153.48,161 178.38,161 203.28,161 228.17,161 253.07,161 277.97,161 302.86,161 327.76,161 352.66,161 377.55,161 402.45,161 427.34,161 452.24,161 477.14,161 502.03,161 526.93,161 551.83,161 576.72,161 601.62,161 626.52,161 651.41,161 676.31,161 701.21,161 726.1,66 751,66" fill="none" stroke="#c4a8ff" stroke-width="2.5" stroke-linejoin="round"/>
-    <text x="29" y="184" font-size="11" font-weight="400" fill="#c2b6d8" text-anchor="start">Oct 28</text>
-    <text x="751" y="184" font-size="11" font-weight="400" fill="#c2b6d8" text-anchor="end">Nov 26</text>
+    <text x="18" y="29" font-size="22" font-weight="700" fill="#f3f1ff" text-anchor="start">Last 30 days</text>
+    <text x="18" y="49" font-size="13" font-weight="400" fill="#d0cee4" text-anchor="start">6 contributions</text>
+    <path d="M29 161h722" stroke="#0a0b18"/>
+    <polygon points="29,161 29,161 53.9,161 78.79,161 103.69,161 128.59,161 153.48,161 178.38,161 203.28,161 228.17,161 253.07,161 277.97,161 302.86,161 327.76,161 352.66,161 377.55,161 402.45,161 427.34,161 452.24,161 477.14,161 502.03,161 526.93,161 551.83,161 576.72,161 601.62,161 626.52,161 651.41,161 676.31,161 701.21,161 726.1,66 751,66 751,161" fill="#7a2f3b" opacity=".72"/>
+    <polyline points="29,161 53.9,161 78.79,161 103.69,161 128.59,161 153.48,161 178.38,161 203.28,161 228.17,161 253.07,161 277.97,161 302.86,161 327.76,161 352.66,161 377.55,161 402.45,161 427.34,161 452.24,161 477.14,161 502.03,161 526.93,161 551.83,161 576.72,161 601.62,161 626.52,161 651.41,161 676.31,161 701.21,161 726.1,66 751,66" fill="none" stroke="#ff7c59" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="29" y="184" font-size="11" font-weight="400" fill="#d0cee4" text-anchor="start">Oct 28</text>
+    <text x="751" y="184" font-size="11" font-weight="400" fill="#d0cee4" text-anchor="end">Nov 26</text>
   </g>
 </svg>

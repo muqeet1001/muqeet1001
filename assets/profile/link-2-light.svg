@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="36" viewBox="0 0 100 36" role="img" aria-label="LinkedIn">
-<title>LinkedIn</title>
-<rect x="0.5" y="0.5" width="99" height="35" rx="17" fill="#f5f3ff" stroke="#dcd5f2"/>
-<g font-family="system-ui, Segoe UI, sans-serif"><text x="50" y="23" font-size="14" font-weight="700" fill="#6542ca" text-anchor="middle">LinkedIn</text></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="36" role="img" aria-label="LinkedIn">
+  <title>LinkedIn</title>
+  <rect x="3.5" y="3.5" width="95" height="31" rx="8" fill="#22201c" stroke="none" stroke-width="1"/><rect x="1" y="1" width="95" height="31" rx="8" fill="#d6f2dc" stroke="#27231f" stroke-width="1.7"/>
+  <g font-family="system-ui, Segoe UI, sans-serif"><text x="48.5" y="22" font-size="13" font-weight="700" fill="#22201c" text-anchor="middle">LinkedIn</text></g>
+  </svg>

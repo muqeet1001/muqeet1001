@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="132" viewBox="0 0 380 132" role="img" aria-label="HKBKCE IEEE CS. An Astro website with animated page transitions. Astro, 0 ★">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="380" height="164" viewBox="0 0 380 164" role="img" aria-label="HKBKCE IEEE CS. An Astro website with animated page transitions. Astro, 0 ★">
 <title>HKBKCE IEEE CS. An Astro website with animated page transitions. Astro, 0 ★</title>
-<rect x="0.5" y="0.5" width="379" height="131" rx="17" fill="#17132a" stroke="#3a2f55"/>
+<defs><pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".85" fill="#333651"/></pattern></defs>
+<rect x="1" y="1" width="378" height="162" rx="17" fill="#15172b" stroke="#0a0b18" stroke-width="2"/>
+<rect x="2" y="2" width="376" height="160" rx="16" fill="url(#paper)" stroke="none" stroke-width="1"/>
 <g font-family="system-ui, Segoe UI, sans-serif">
-    <rect x="15" y="15" width="5" height="25" rx="2" fill="#c4a8ff" stroke="none"/>
-    <text x="29" y="33" font-size="23" font-weight="700" fill="#faf6ff" text-anchor="start">HKBKCE IEEE CS</text>
-    <text x="364" y="32" font-size="19" font-weight="700" fill="#c4a8ff" text-anchor="end">↗</text>
-    <text x="16" y="59" font-size="14" font-weight="400" fill="#c2b6d8" text-anchor="start">An Astro website with animated page</text><text x="16" y="79" font-size="14" font-weight="400" fill="#c2b6d8" text-anchor="start">transitions.</text>
-    <path d="M16 98h348" stroke="#3a2f55"/>
-    <text x="16" y="119" font-size="13" font-weight="600" fill="#c4a8ff" text-anchor="start">Astro  ·  0 ★</text>
+    <rect x="14" y="14" width="355" height="139" rx="13" fill="#0a0b18" stroke="none" stroke-width="1"/><rect x="11" y="11" width="355" height="139" rx="13" fill="#744916" stroke="#0a0b18" stroke-width="1.7"/>
+    <rect x="24" y="24" width="39" height="38" rx="8" fill="#0a0b18" stroke="none" stroke-width="1"/><rect x="22" y="22" width="39" height="38" rx="8" fill="#1e2036" stroke="#0a0b18" stroke-width="1.7"/>
+    <g transform="translate(29 29)" stroke="#f3f1ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m9 7-5 5 5 5m6-10 5 5-5 5m-2-13-2 16"/></g>
+    <text x="72" y="46" font-size="22" font-weight="800" fill="#f3f1ff" text-anchor="start">HKBKCE IEEE CS</text>
+    <rect x="333.5" y="24.5" width="24" height="24" rx="7" fill="#0a0b18" stroke="none" stroke-width="1"/><rect x="332" y="23" width="24" height="24" rx="7" fill="#ff7c59" stroke="#0a0b18" stroke-width="1.7"/>
+    <path d="M339 40l10-10m-7 0h7v7" fill="none" stroke="#20120d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="23" y="84" font-size="15" font-weight="400" fill="#f3f1ff" text-anchor="start">An Astro website with animated page</text><text x="23" y="105" font-size="15" font-weight="400" fill="#f3f1ff" text-anchor="start">transitions.</text>
+    <path d="M23 121h332" stroke="#f3f1ff" opacity=".34"/>
+    <text x="23" y="139" font-size="12" font-weight="600" fill="#f3f1ff" text-anchor="start">Astro  ·  0 ★</text>
   </g>
 </svg>
