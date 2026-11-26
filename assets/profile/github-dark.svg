@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="224" viewBox="0 0 780 224" role="img" aria-label="GitHub at a glance. Past-year contributions: 443. Current streak: 2 days. Longest streak: 15 days. Contributions since 2024: 672. Public original repos: 97. Stars earned: 4. Release downloads: 0">
+<title>GitHub at a glance. Past-year contributions: 443. Current streak: 2 days. Longest streak: 15 days. Contributions since 2024: 672. Public original repos: 97. Stars earned: 4. Release downloads: 0</title>
+<rect x="0.5" y="0.5" width="779" height="223" rx="17" fill="#17132a" stroke="#3a2f55"/>
+<g font-family="system-ui, Segoe UI, sans-serif"><text x="18" y="32" font-size="21" font-weight="700" fill="#faf6ff" text-anchor="start">GitHub at a glance</text><rect x="18" y="50" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="29" y="70" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Past-year contributions</text>
+      <text x="29" y="97" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">443</text>
+      <rect x="206.25" y="50" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="217.25" y="70" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Current streak</text>
+      <text x="217.25" y="97" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">2 days</text>
+      <text x="218.25" y="113" font-size="10" font-weight="400" fill="#c2b6d8" text-anchor="start">Since Nov 25</text><rect x="394.5" y="50" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="405.5" y="70" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Longest streak</text>
+      <text x="405.5" y="97" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">15 days</text>
+      <rect x="582.75" y="50" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="593.75" y="70" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Contributions since 2024</text>
+      <text x="593.75" y="97" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">672</text>
+      <rect x="18" y="130" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="29" y="150" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Public original repos</text>
+      <text x="29" y="177" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">97</text>
+      <rect x="206.25" y="130" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="217.25" y="150" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Stars earned</text>
+      <text x="217.25" y="177" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">4</text>
+      <rect x="394.5" y="130" width="179.25" height="71" rx="12" fill="#211b36" stroke="#3a2f55"/>
+      <text x="405.5" y="150" font-size="12" font-weight="600" fill="#c2b6d8" text-anchor="start">Release downloads</text>
+      <text x="405.5" y="177" font-size="25" font-weight="700" fill="#faf6ff" text-anchor="start">0</text>
+      </g>
+</svg>

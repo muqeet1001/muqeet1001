@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="173" viewBox="0 0 390 173" role="img" aria-label="Hi, I’m Muqeet. Building web apps and developer tools.">
+<title>Hi, I’m Muqeet. Building web apps and developer tools.</title>
+<rect x="0.5" y="0.5" width="389" height="172" rx="17" fill="#17132a" stroke="#3a2f55"/>
+<g font-family="system-ui, Segoe UI, sans-serif">
+    <circle cx="342" cy="74" r="24" fill="#342550"/>
+    <path d="M330 66l-8 8 8 8m24-16 8 8-8 8m-8-21-7 26" fill="none" stroke="#c4a8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="24" y="32" font-size="13" font-weight="700" fill="#c4a8ff" text-anchor="start">@muqeet1001</text>
+    <text x="24" y="85" font-size="35" font-weight="700" fill="#faf6ff" text-anchor="start">Hi, I’m Muqeet</text>
+    <text x="25" y="114" font-size="17" font-weight="600" fill="#c2b6d8" text-anchor="start">Full-stack developer</text>
+    <path d="M24 129h342" stroke="#3a2f55"/>
+    <text x="24" y="155" font-size="13" font-weight="400" fill="#c2b6d8" text-anchor="start">Building web apps and developer tools.</text>
+  </g>
+</svg>

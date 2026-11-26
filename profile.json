@@ -1,0 +1,25 @@
+{
+  "username": "muqeet1001",
+  "name": "Muqeet",
+  "role": "Full-stack developer",
+  "headline": "Building web apps and developer tools.",
+  "about": "I’m a full-stack developer and CS engineer. I like turning ideas into working products, from front ends to the systems behind them.",
+  "currentFocus": "Building 3D garment creation tools and learning more about system design and AI architecture.",
+  "links": [
+    { "label": "Portfolio", "url": "https://muqeet-portfolio-alpha.vercel.app/" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdul-muqeet-601242280/" },
+    { "label": "GitHub", "url": "https://github.com/muqeet1001" }
+  ],
+  "projects": [
+    { "repo": "dukanpe", "name": "Dukanpe", "description": "An Expo merchant app for order invoices and customer khata." },
+    { "repo": "Student_OS", "name": "Student OS", "description": "Campus recruitment prep for students and placement teams." },
+    { "repo": "muqeet-portfolio", "name": "Muqeet Portfolio", "description": "My personal site and project portfolio.", "url": "https://muqeet-portfolio-alpha.vercel.app/" },
+    { "repo": "hkbkce-ieeecs", "name": "HKBKCE IEEE CS", "description": "An Astro website with animated page transitions." }
+  ],
+  "moreProjects": [
+    { "label": "Devfolio", "url": "https://github.com/muqeet1001/devfolio_" },
+    { "label": "HKBK CSE", "url": "https://github.com/muqeet1001/hkbkcse" },
+    { "label": "All repositories", "url": "https://github.com/muqeet1001?tab=repositories" }
+  ],
+  "youtubeChannel": ""
+}

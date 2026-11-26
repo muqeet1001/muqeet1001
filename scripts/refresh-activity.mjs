@@ -1,116 +1,134 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { latestVideos, loadProfile, sum } from './profile-data.mjs';
+import { badge, bio, escape, heatmap, hero, number, overview, projectCard, quantity, shortDate, trend, variants } from './profile-cards.mjs';
 
-const username = process.argv[2] ?? 'muqeet1001';
-const dayMs = 86_400_000;
-const out = new URL('../assets/', import.meta.url);
-const format = new Intl.NumberFormat('en-US');
-const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
-const themes = {
-  light: {
-    bg: '#f5f3ff', surface: '#ffffff', line: '#dcd5f2', ink: '#221747',
-    muted: '#5c5278', accent: '#6542ca', band: '#ebe4ff',
-    levels: ['#eae6f4', '#d1c2fd', '#ad92fa', '#8255ed', '#5d32c0'],
-  },
-  dark: {
-    bg: '#17132a', surface: '#211b36', line: '#3a2f55', ink: '#faf6ff',
-    muted: '#c2b6d8', accent: '#c4a8ff', band: '#342550',
-    levels: ['#332a49', '#513774', '#7953ae', '#a779ed', '#d0b1ff'],
-  },
-};
+const file = new URL('../profile.json', import.meta.url);
+const output = new URL('../assets/profile/', import.meta.url);
+const config = JSON.parse(await readFile(file, 'utf8'));
+if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(config.username)) {
+  throw new Error('Set a valid GitHub username in profile.json.');
+}
+const profileUrl = `https://github.com/${config.username}`;
+const data = await loadProfile(config.username);
+const files = new Map();
 
-if (!/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(username)) {
-  throw new Error('Provide a valid GitHub username.');
+function publicUrl(value) {
+  const url = new URL(value);
+  if (url.protocol !== 'https:') throw new Error('Profile links must use HTTPS.');
+  return escape(url.href);
 }
 
-// Use the same anonymous contribution calendar visitors can see on the profile.
-const response = await fetch(`https://github.com/users/${username}/contributions`, {
-  signal: AbortSignal.timeout(20_000),
-});
-if (!response.ok) throw new Error(`GitHub calendar returned HTTP ${response.status}.`);
-const page = await response.text();
-const counts = new Map(
-  Array.from(page.matchAll(/<tool-tip\b[^>]*\bfor="(contribution-day-component-[^"]+)"[^>]*>\s*(No|[\d,]+)\s+contributions?\b/gi),
-    ([, id, count]) => [id, count.toLowerCase() === 'no' ? 0 : Number(count.replaceAll(',', ''))]),
-);
-const calendar = Array.from(page.matchAll(/<td\b[^>]*\bdata-date="(\d{4}-\d{2}-\d{2})"[^>]*\bid="(contribution-day-component-[^"]+)"[^>]*\bdata-level="([0-4])"[^>]*>/gi),
-  ([, date, id, level]) => ({ time: Date.parse(date), level: Number(level), count: counts.get(id) }),
-).sort((a, b) => a.time - b.time);
-
-if (calendar.length < 365 || calendar.length > 375 ||
-    calendar.some((day, index) => day.count === undefined || (index && day.time - calendar[index - 1].time !== dayMs))) {
-  throw new Error('GitHub returned an incomplete or unfamiliar contribution calendar.');
+function linked(url, label) {
+  return `<a href="${publicUrl(url)}">${label}</a>`;
 }
 
-const days = calendar.slice(-365);
-const total = days.reduce((sum, day) => sum + day.count, 0);
-const activeDays = days.filter(day => day.count > 0).length;
-let streak = 0;
-let longest = 0;
-for (const day of days) {
-  streak = day.count > 0 ? streak + 1 : 0;
-  longest = Math.max(longest, streak);
+function picture(name, alt, render, width = '100%') {
+  for (const variant of variants) files.set(`${name}-${variant.suffix}.svg`, render(variant));
+  const path = (suffix) => `assets/profile/${name}-${suffix}.svg`;
+  return `<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="${path('phone-dark')}">
+  <source media="(max-width: 600px)" srcset="${path('phone-light')}">
+  <source media="(prefers-color-scheme: dark)" srcset="${path('dark')}">
+  <img width="${width}" src="${path('light')}" alt="${escape(alt)}">
+</picture>`;
 }
 
-function render(theme) {
-  const firstWeekday = new Date(days[0].time).getUTCDay();
-  const weekCount = Math.ceil((firstWeekday + days.length) / 7);
-  const step = 13;
-  const gridX = 57;
-  const gridY = 239;
-  const months = new Map();
-  const cells = days.map(({ time, count, level }, index) => {
-    const cell = index + firstWeekday;
-    const week = Math.floor(cell / 7);
-    const date = new Date(time);
-    if (date.getUTCDate() === 1 && week > 0 && week < weekCount - 2) {
-      months.set(week, monthFormat.format(date));
+function badges(links) {
+  return links.map(({ label, url }, index) => {
+    const name = `link-${index + 1}`;
+    for (const variant of variants.filter(({ mobile }) => !mobile)) {
+      files.set(`${name}-${variant.theme}.svg`, badge(label, variant));
     }
-    return `<rect x="${gridX + week * step}" y="${gridY + cell % 7 * step}" width="10" height="10" rx="2.2" fill="${theme.levels[level]}"><title>${date.toISOString().slice(0, 10)}: ${count} contributions</title></rect>`;
+    return linked(url, `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/${name}-dark.svg"><img height="36" src="assets/profile/${name}-light.svg" alt="${escape(label)}"></picture>`);
   }).join('\n');
-  const monthLabels = Array.from(months, ([week, month]) =>
-    `<text x="${gridX + week * step}" y="228">${month}</text>`,
-  ).join('\n');
-  const weekdays = ['Mon', 'Wed', 'Fri'].map((day, index) =>
-    `<text x="56" y="${260 + index * 26}" text-anchor="end">${day}</text>`,
-  ).join('\n');
-  const metrics = [
-    [25, total, 'Contributions'],
-    [276, activeDays, 'Active days'],
-    [527, longest, 'Longest streak (days)'],
-  ].map(([x, value, label]) => `
-    <rect x="${x}" y="107" width="228" height="78" rx="12" fill="${theme.surface}" stroke="${theme.line}"/>
-    <text x="${x + 15}" y="146" fill="${theme.ink}" font-size="31" font-weight="700">${format.format(value)}</text>
-    <text x="${x + 16}" y="168" fill="${theme.muted}" font-size="14">${label}</text>`).join('');
-  const legend = theme.levels.map((level, index) =>
-    `<rect x="${662 + index * step}" y="342" width="10" height="10" rx="2.2" fill="${level}"/>`,
-  ).join('');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="780" height="369" viewBox="0 0 780 369" role="img" aria-labelledby="title desc">
-  <title id="title">Muqeet's GitHub activity</title>
-  <desc id="desc">${format.format(total)} contributions across ${activeDays} active days, with a longest streak of ${longest} days in the past year. A calendar heatmap shows daily activity.</desc>
-  <rect x=".5" y=".5" width="779" height="368" rx="18" fill="${theme.bg}" stroke="${theme.line}"/>
-  <g font-family="system-ui, Segoe UI, sans-serif">
-    <rect x="25" y="20" width="53" height="63" rx="12" fill="${theme.band}"/>
-    <path d="M43 44l-6 7 6 7m17-14 6 7-6 7m-6-17-5 20" fill="none" stroke="${theme.accent}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="92" y="54" fill="${theme.ink}" font-size="35" font-weight="750">Muqeet</text>
-    <text x="94" y="76" fill="${theme.muted}" font-size="15">Full-stack developer</text>
-    <text x="754" y="46" text-anchor="end" fill="${theme.accent}" font-size="14" font-weight="700">@${username}</text>
-    <text x="754" y="69" text-anchor="end" fill="${theme.muted}" font-size="13">GitHub activity · past year</text>
-    <path d="M25 94h730" stroke="${theme.line}"/>
-    ${metrics}
-    <rect x="25" y="201" width="730" height="128" rx="12" fill="${theme.surface}" stroke="${theme.line}"/>
-    <g fill="${theme.muted}" font-size="11">${monthLabels}${weekdays}</g>
-    ${cells}
-    <text x="655" y="351" text-anchor="end" fill="${theme.muted}" font-size="11">Less</text>
-    ${legend}
-    <text x="731" y="351" fill="${theme.muted}" font-size="11">More</text>
-  </g>
-</svg>
-`;
 }
 
-await mkdir(out, { recursive: true });
-await Promise.all(Object.entries(themes).map(([name, theme]) =>
-  writeFile(new URL(`activity-${name}.svg`, out), render(theme)),
-));
-console.log(`Rendered ${days.length} days and ${total} contributions for @${username}.`);
+function graph(name, days, title, collapsed = false) {
+  const total = sum(days);
+  const alt = `${title} · ${quantity(total, 'contribution')}`;
+  const image = picture(name, alt, (variant) => heatmap(days, title, total, variant));
+  return collapsed ? `<details>
+  <summary>${escape(alt)}</summary>
+
+${image}
+
+</details>` : image;
+}
+
+function projectMarkup(project) {
+  const repo = data.repositories.find((item) => !item.private && item.name === project.repo);
+  if (!repo) throw new Error(`Missing public project repository: ${project.repo}`);
+  const release = data.releases.get(repo.name);
+  const details = {
+    ...project,
+    language: repo.language,
+    stars: repo.stargazers_count,
+    release: release?.tag,
+    downloads: release?.downloads,
+  };
+  return linked(project.url || repo.html_url, picture(`project-${repo.name.toLowerCase()}`,
+    `${project.name}. ${project.description}`, (variant) => projectCard(details, variant), '49%'));
+}
+
+async function videosBlock() {
+  if (!config.youtubeChannel) return '';
+  let videos;
+  try {
+    videos = await latestVideos(config.youtubeChannel);
+  } catch (error) {
+    console.warn(`YouTube refresh failed: ${error.message}`);
+    const cache = await readFile(new URL('videos.json', output), 'utf8').then(JSON.parse).catch((cacheError) => {
+      if (cacheError.code === 'ENOENT') return {};
+      throw cacheError;
+    });
+    videos = cache.channel === config.youtubeChannel ? cache.videos : [];
+  }
+  files.set('videos.json', JSON.stringify({ channel: config.youtubeChannel, videos }, null, 2) + '\n');
+  if (!videos.length) return '';
+  return `## Latest videos
+
+<p align="center">
+${videos.map(({ id, title }) => linked(`https://www.youtube.com/watch?v=${id}`,
+    `<img width="32%" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escape(title)}">`)).join('\n')}
+</p>`;
+}
+
+const primaryUrl = config.links[0]?.url || profileUrl;
+const monthTotal = sum(data.month);
+const metrics = [
+  { label: 'Past-year contributions', value: number.format(sum(data.twelveMonths)) },
+  { label: 'Current streak', value: quantity(data.current, 'day'), detail: data.since ? `Since ${shortDate.format(data.since)}` : '' },
+  { label: 'Longest streak', value: quantity(data.longest, 'day') },
+  { label: `Contributions since ${data.firstYear}`, value: number.format(data.lifetime) },
+  { label: 'Public original repos', value: number.format(data.repoCount) },
+  { label: 'Stars earned', value: number.format(data.stars) },
+  { label: 'Release downloads', value: number.format(data.downloads) },
+];
+const recent = data.repositories.filter((repo) => !repo.private && !repo.archived && !repo.fork && repo.name !== config.username)
+  .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))[0];
+const now = config.currentFocus || (recent ? `Recently updated on GitHub: ${recent.name}.` : 'Explore my public projects below.');
+const videos = await videosBlock();
+const sections = [
+  '<!-- Generated nightly. Edit profile.json to change your bio, links, projects or YouTube channel. -->',
+  linked(primaryUrl, picture('hero', `Hi, I’m ${config.name}. ${config.headline}`, (variant) => hero(config, variant))),
+  config.links.length ? `<p align="center">\n${badges(config.links)}\n</p>` : '',
+  picture('github', metrics.map(({ label, value, detail }) => `${label}: ${value}${detail ? ` (${detail})` : ''}`).join('. '),
+    (variant) => overview(metrics, variant)),
+  graph('graph-6m', data.sixMonths, 'Last 6 months'),
+  graph('graph-12m', data.twelveMonths, 'Last 12 months', true),
+  ...data.history.map(({ year, days }) => graph(`graph-${year}`, days, String(year), true)),
+  picture('line-30d', `Last 30 days · ${quantity(monthTotal, 'contribution')}`, (variant) => trend(data.month, monthTotal, variant)),
+  picture('about', `About me. ${config.about} Now. ${now}`, (variant) => bio(config.about, now, variant)),
+  '## What I ship',
+  `<p align="center">\n${config.projects.map(projectMarkup).join('\n')}\n</p>`,
+  `<p align="center"><sub>${config.moreProjects.map(({ label, url }) => linked(url, escape(label))).join(' · ')}</sub></p>`,
+  videos,
+  `<p align="center"><sub>Activity refreshed nightly by GitHub Actions · ${linked(primaryUrl, escape(config.links[0]?.label || config.username))}</sub></p>`,
+];
+
+await mkdir(output, { recursive: true });
+await Promise.all(Array.from(files, ([name, content]) => writeFile(new URL(name, output), content)));
+await writeFile(new URL('../README.md', import.meta.url), sections.filter(Boolean).join('\n\n') + '\n');
+await Promise.all((await readdir(output)).filter((name) => !files.has(name) && /\.(svg|json)$/.test(name))
+  .map((name) => unlink(new URL(name, output))));
+console.log(`Updated @${config.username}: ${number.format(data.lifetime)} contributions across ${data.history.length} calendar years, ${data.repoCount} original public repositories.`);

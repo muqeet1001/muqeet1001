@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="142" viewBox="0 0 290 142" role="img" aria-label="Student OS. Campus recruitment prep for students and placement teams. JavaScript, 0 ★">
+<title>Student OS. Campus recruitment prep for students and placement teams. JavaScript, 0 ★</title>
+<rect x="0.5" y="0.5" width="289" height="141" rx="17" fill="#f5f3ff" stroke="#dcd5f2"/>
+<g font-family="system-ui, Segoe UI, sans-serif">
+    <rect x="15" y="15" width="5" height="25" rx="2" fill="#6542ca" stroke="none"/>
+    <text x="29" y="33" font-size="21" font-weight="700" fill="#221747" text-anchor="start">Student OS</text>
+    <text x="274" y="32" font-size="19" font-weight="700" fill="#6542ca" text-anchor="end">↗</text>
+    <text x="16" y="59" font-size="16" font-weight="400" fill="#5c5278" text-anchor="start">Campus recruitment prep for</text><text x="16" y="81" font-size="16" font-weight="400" fill="#5c5278" text-anchor="start">students and placement teams.</text>
+    <path d="M16 108h258" stroke="#dcd5f2"/>
+    <text x="16" y="129" font-size="13" font-weight="600" fill="#6542ca" text-anchor="start">JavaScript  ·  0 ★</text>
+  </g>
+</svg>
