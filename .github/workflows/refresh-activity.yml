@@ -7,7 +7,7 @@ on:
   push:
     paths:
       - profile.json
-      - assets/profile-portrait.jpg
+      - assets/portrait-*.txt
       - scripts/*.mjs
       - .github/workflows/refresh-activity.yml
 
@@ -31,14 +31,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/refresh-activity.mjs
-      - name: Publish refreshed cards
+      - name: Publish refreshed profile
         run: |
-          git add -- README.md assets/profile
+          git add -- README.md 'assets/profile/terminal-*.svg'
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh GitHub activity cards'
+          git commit -m 'Refresh terminal profile statistics'
           git pull --rebase
           git push

@@ -1,11 +1,20 @@
 {
   "username": "muqeet1001",
-  "name": "Muqeet",
+  "name": "Abdul Muqeet",
   "role": "Full-stack developer",
+  "terminal": {
+    "location": "Bangalore, India",
+    "languages": "JavaScript, TypeScript, Python",
+    "web": "React, Astro, Node.js",
+    "mobile": "React Native, Expo",
+    "building": "3D garment tools",
+    "learning": "system design and AI architecture"
+  },
   "headline": "Building web apps and developer tools.",
   "about": "I’m a full-stack developer and CS engineer. I like turning ideas into working products, from front ends to the systems behind them.",
   "currentFocus": "Building 3D garment creation tools and learning more about system design and AI architecture.",
   "links": [
+    { "label": "Email", "url": "mailto:abdul00muqeet@gmail.com" },
     { "label": "Portfolio", "url": "https://muqeet-portfolio-alpha.vercel.app/" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdul-muqeet-601242280/" },
     { "label": "GitHub", "url": "https://github.com/muqeet1001" }
