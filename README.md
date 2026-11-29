@@ -17,7 +17,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/profile/github-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/profile/github-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/github-dark.svg">
-  <img width="100%" src="assets/profile/github-light.svg" alt="Past-year contributions: 444. Current streak: 3 days (Since Nov 25). Longest streak: 15 days. Contributions since 2024: 678. Public original repos: 98. Stars earned: 4. Release downloads: 0">
+  <img width="100%" src="assets/profile/github-light.svg" alt="Past-year contributions: 442. Current streak: 0 days. Longest streak: 15 days. Contributions since 2024: 678. Public original repos: 98. Stars earned: 4. Release downloads: 0">
 </picture>
 
 <picture>
@@ -28,13 +28,13 @@
 </picture>
 
 <details>
-  <summary>Last 12 months · 444 contributions</summary>
+  <summary>Last 12 months · 442 contributions</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/profile/graph-12m-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/profile/graph-12m-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/graph-12m-dark.svg">
-  <img width="100%" src="assets/profile/graph-12m-light.svg" alt="Last 12 months · 444 contributions">
+  <img width="100%" src="assets/profile/graph-12m-light.svg" alt="Last 12 months · 442 contributions">
 </picture>
 
 </details>
